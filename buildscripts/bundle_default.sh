@@ -23,7 +23,8 @@ cp flavors/default.sh scripts/ffmpeg.sh
 
 # --------------------------------------------------
 
-cd deps/media-kit-android-helper
+echo "chdir media-kit-android-helpe"
+cd deps/media-kit-android-helper || exit 1
 
 sudo chmod +x gradlew
 ./gradlew assembleRelease
@@ -47,7 +48,7 @@ cp prefix/armeabi-v7a/usr/local/lib/*.so temp/lib/armeabi-v7a/
 cp prefix/x86/usr/local/lib/*.so temp/lib/x86/
 cp prefix/x86_64/usr/local/lib/*.so temp/lib/x86_64/
 
-cd temp
+cd temp || exit 1
 
 FIXED_TIME="2025-01-01 00:00:00"
 
