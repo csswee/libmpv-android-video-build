@@ -6,6 +6,8 @@
 
 mkdir -p deps && cd deps
 
+git config --global advice.detachedHead false
+
 # mbedtls
 [ ! -d mbedtls ] && git clone --depth 1 --branch v$v_mbedtls --recurse-submodules https://github.com/Mbed-TLS/mbedtls.git mbedtls
 
@@ -41,6 +43,9 @@ mkdir -p deps && cd deps
 
 # libass
 [ ! -d libass ] && git clone --depth 1 --branch $v_libass https://github.com/libass/libass.git libass
+
+# libwebp
+[ ! -d libwebp ] && git clone --depth 1 --branch v$v_libwebp https://github.com/webmproject/libwebp libwebp
 
 # shaderc
 mkdir -p shaderc

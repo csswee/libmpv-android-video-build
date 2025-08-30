@@ -21,6 +21,7 @@ v_mpv=78d43740f52db817d98bcf24fb30a76ab6fa13ff
 v_libogg=1.3.5
 v_libvorbis=1.3.7
 v_libvpx=1.13
+v_libwebp=1.6.0
 
 
 ## Dependency tree
@@ -30,9 +31,9 @@ dep_mbedtls=()
 dep_dav1d=()
 dep_libvorbis=(libogg)
 if [ -n "$ENCODERS_GPL" ]; then
-	dep_ffmpeg=(mbedtls dav1d libxml2 libvorbis libvpx libx264)
+	dep_ffmpeg=(mbedtls dav1d libxml2 libvorbis libvpx libx264 libwebp)
 else
-	dep_ffmpeg=(mbedtls dav1d libxml2)
+	dep_ffmpeg=(mbedtls dav1d libxml2 libwebp)
 fi
 dep_freetype2=()
 dep_fribidi=()
@@ -41,6 +42,7 @@ dep_libass=(freetype fribidi harfbuzz)
 dep_lua=()
 dep_libplacebo=()
 dep_shaderc=()
+dep_libplacebo=()
 if [ -n "$ENCODERS_GPL" ]; then
 	dep_mpv=(ffmpeg libass fftools_ffi)
 else
