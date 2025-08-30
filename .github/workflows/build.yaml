@@ -7,6 +7,11 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      release:
+        description: 'Create a draft release of the build'
+        required: false
+        default: false
+        type: boolean
       logLevel:
         description: 'Log level'
         required: true
@@ -27,8 +32,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          flutter-version: 3.19.0
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          channel: "stable"
+          flutter-version: 3.19.0
       - name: Symlink SDK
         working-directory: ./buildscripts
         run: |

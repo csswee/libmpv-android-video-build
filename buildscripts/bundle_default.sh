@@ -19,7 +19,7 @@ cp flavors/default.sh scripts/ffmpeg.sh
 
 # --------------------------------------------------
 
-./build.sh
+./build.sh || exit 1
 
 # --------------------------------------------------
 
@@ -28,7 +28,7 @@ cd deps/media-kit-android-helper
 sudo chmod +x gradlew
 ./gradlew assembleRelease
 
-unzip -o app/build/outputs/apk/release/app-release.apk -d app/build/outputs/apk/release
+unzip -q -o app/build/outputs/apk/release/app-release.apk -d app/build/outputs/apk/release
 
 cp app/build/outputs/apk/release/lib/arm64-v8a/libmediakitandroidhelper.so      ../../prefix/arm64-v8a/usr/local/lib
 cp app/build/outputs/apk/release/lib/armeabi-v7a/libmediakitandroidhelper.so    ../../prefix/armeabi-v7a/usr/local/lib
