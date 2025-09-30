@@ -36,12 +36,8 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
-          flutter-version: 3.19.0
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          channel: "stable"
-          flutter-version: 3.19.0
       - name: Symlink SDK
         working-directory: ./buildscripts
         run: |
@@ -67,10 +63,9 @@ jobs:
           name: artifact
           path: /home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/*.jar
       - uses: softprops/action-gh-release@v1
-        if: github.ref == 'refs/heads/main'
+        if: ${{ github.event.inputs.release == 'true' }}
         with:
           draft: true
           prerelease: false
           tag_name: "vnext"
-          files: |
-            /home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/*.jar
+          files: /home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/*.jar
