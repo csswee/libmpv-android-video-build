@@ -2,15 +2,18 @@
 
 ## Dependency versions
 
-v_sdk=9123335_latest
-v_ndk=25.2.9519653
-v_sdk_build_tools=33.0.2
+v_platform=android-36
+v_sdk=13114758_latest
+v_ndk=28.2.13676358
+v_sdk_build_tools=36.0.0
+v_cmake=4.1.1
 
 v_libass=0.17.1
 v_harfbuzz=7.2.0
 v_fribidi=1.0.12
 v_freetype=2-13-0
 v_mbedtls=3.4.0
+v_libplacebo=7.351.0
 v_dav1d=1.2.0
 v_libxml2=2.10.3
 v_ffmpeg=6.0
@@ -36,6 +39,7 @@ dep_fribidi=()
 dep_harfbuzz=()
 dep_libass=(freetype fribidi harfbuzz)
 dep_lua=()
+dep_libplacebo=()
 dep_shaderc=()
 if [ -n "$ENCODERS_GPL" ]; then
 	dep_mpv=(ffmpeg libass fftools_ffi)
