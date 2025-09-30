@@ -61,11 +61,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: artifact
-          path: /home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/*.jar
+          path: output/*.jar
       - uses: softprops/action-gh-release@v1
         if: ${{ github.event.inputs.release == 'true' }}
         with:
           draft: true
           prerelease: false
           tag_name: "vnext"
-          files: /home/runner/work/libmpv-android-video-build/libmpv-android-video-build/buildscripts/*.jar
+          files: output/*.jar
